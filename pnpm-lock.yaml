@@ -64,6 +64,22 @@ importers:
         specifier: ^7.0.2
         version: 7.0.2
 
+  apps/kitsune-worker:
+    dependencies:
+      kitsune-config:
+        specifier: workspace:*
+        version: link:../../packages/config
+      kitsune-database:
+        specifier: workspace:*
+        version: link:../../packages/database
+    devDependencies:
+      '@types/node':
+        specifier: ^26.6.6
+        version: 26.6.6
+      tsx:
+        specifier: ^4.23.15
+        version: 4.23.15
+
   packages/config:
     dependencies:
       kitsune-schemas:

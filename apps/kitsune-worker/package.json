@@ -1,9 +1,11 @@
 {
   "name": "kitsune-worker",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Background worker for KitsuneKomix: runs task loops (e.g. heartbeat) at fixed intervals",
+  "main": "worker/index.ts",
   "scripts": {
+    "start": "tsx worker/index.ts",
+    "dev": "tsx watch worker/index.ts",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
@@ -12,6 +14,10 @@
   "packageManager": "pnpm@10.17.1",
   "dependencies": {
     "kitsune-config": "workspace:*",
-		"kitsune-database": "workspace:*"
+    "kitsune-database": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "tsx": "^4.23.15"
   }
 }
