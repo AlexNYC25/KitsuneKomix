@@ -2,11 +2,7 @@ import { eq } from "drizzle-orm";
 
 import { db } from "../db";
 import { settingsTable } from "../schemas";
-
-export type SettingUpdate = {
-	active?: boolean | null;
-	timestamp?: Date | null;
-};
+import type { Setting, SettingUpdate } from "../types";
 
 /**
  * Updates the setting identified by its unique name.
@@ -17,7 +13,7 @@ export type SettingUpdate = {
 export function updateSetting(
 	name: string,
 	values: SettingUpdate,
-): typeof settingsTable.$inferSelect | undefined {
+): Setting | undefined {
 	return db
 		.update(settingsTable)
 		.set(values)
