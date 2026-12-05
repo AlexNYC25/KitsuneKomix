@@ -22,6 +22,7 @@ describe("updateSetting", () => {
 		assert.ok(updated);
 		assert.equal(updated.name, testSettingName);
 		assert.equal(updated.active, true);
+		assert.ok(updated.timestamp);
 		assert.equal(updated.timestamp.getTime(), timestamp.getTime());
 	});
 
@@ -31,6 +32,7 @@ describe("updateSetting", () => {
 
 		assert.ok(updated);
 		assert.equal(updated.active, true);
+		assert.ok(updated.timestamp);
 		assert.equal(updated.timestamp.getTime(), later.getTime());
 	});
 
