@@ -5,6 +5,19 @@ import { settingsTable } from "../schemas";
 import type { Setting, SettingUpdate } from "../types";
 
 /**
+ * Fetches the setting identified by its unique name.
+ *
+ * Returns the row, or undefined if no setting with that name exists.
+ */
+export function getSetting(name: string): Setting | undefined {
+	return db
+		.select()
+		.from(settingsTable)
+		.where(eq(settingsTable.name, name))
+		.get();
+}
+
+/**
  * Updates the setting identified by its unique name.
  *
  * At least one field must be provided; omitted fields are left unchanged.
