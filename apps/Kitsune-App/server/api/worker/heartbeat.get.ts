@@ -1,5 +1,6 @@
 import { auth } from "@@/utils/auth";
 import { getSetting, WORKER_HEARTBEAT_SETTING } from "kitsune-database";
+import type { Setting } from "kitsune-database";
 
 /**
  * Admin-only endpoint: returns the worker_heartbeat settings row
@@ -9,9 +10,10 @@ import { getSetting, WORKER_HEARTBEAT_SETTING } from "kitsune-database";
  * non-admins.
  */
 export default defineEventHandler(async (event) => {
-	const session = await auth.api.getSession({
-		headers: toWebRequest(event)!.headers,
-	});
+	const session: Awaited<ReturnType<typeof auth.api.getSession>> =
+		await auth.api.getSession({
+			headers: toWebRequest(event)!.headers,
+		});
 
 	if (!session) {
 		throw createError({
@@ -27,7 +29,7 @@ export default defineEventHandler(async (event) => {
 		});
 	}
 
-	const heartbeat = getSetting(WORKER_HEARTBEAT_SETTING);
+	const heartbeat: Setting | undefined = getSetting(WORKER_HEARTBEAT_SETTING);
 
 	if (!heartbeat) {
 		throw createError({
