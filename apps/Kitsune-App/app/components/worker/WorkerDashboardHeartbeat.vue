@@ -1,16 +1,9 @@
 <script lang="ts" setup>
-/**
- * Shape of the /api/worker/heartbeat JSON payload (the settings row as
- * serialized by Nitro: the timestamp column arrives as an ISO string).
- */
-interface HeartbeatResponse {
-	name: string;
-	active: boolean | null;
-	timestamp: string | null;
-}
+
+import type { Setting } from "kitsune-database";
 
 const HEARTBEAT_POLL_INTERVAL_MS = 10_000;
-const HEARTBEAT_STALE_AFTER_MS = 1_000;
+const HEARTBEAT_STALE_AFTER_MS = 15_000;
 
 // Client-side only: the browser sends the better-auth session cookie with
 // each request, which the admin-gated endpoint needs.
@@ -19,7 +12,7 @@ const {
 	status: fetchStatus,
 	error,
 	refresh,
-} = useFetch<HeartbeatResponse>("/api/worker/heartbeat", {
+} = useFetch<Setting>("/api/worker/heartbeat", {
 	server: false,
 	lazy: true,
 });
