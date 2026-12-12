@@ -1,1 +1,2 @@
 export * from "./settings.types"
+export * from "./users.types"
