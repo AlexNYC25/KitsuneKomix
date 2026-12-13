@@ -11,12 +11,12 @@ const HEARTBEAT_INTERVAL_MS = 5000;
  * (active=false + final timestamp), so a shut-down worker stops claiming
  * liveness.
  */
-export function startHeartbeat(): () => void {
-	const beat = () => {
+export async function startHeartbeat(): Promise<() => void> {
+	const beat = async () => {
 		const beatAt = new Date();
 
 		try {
-			const updated = updateSetting(WORKER_HEARTBEAT_SETTING, {
+			const updated = await updateSetting(WORKER_HEARTBEAT_SETTING, {
 				active: true,
 				timestamp: beatAt,
 			});
@@ -36,13 +36,13 @@ export function startHeartbeat(): () => void {
 
 	const interval = setInterval(beat, HEARTBEAT_INTERVAL_MS);
 
-	return () => {
+	return async () => {
 		clearInterval(interval);
 
 		const stoppedAt = new Date();
 
 		try {
-			const updated = updateSetting(WORKER_HEARTBEAT_SETTING, {
+			const updated = await updateSetting(WORKER_HEARTBEAT_SETTING, {
 				active: false,
 				timestamp: stoppedAt,
 			});

@@ -29,7 +29,7 @@ export default defineEventHandler(async (event) => {
 		});
 	}
 
-	const heartbeat: Setting | undefined = getSetting(WORKER_HEARTBEAT_SETTING);
+	const heartbeat: Setting | undefined = await getSetting(WORKER_HEARTBEAT_SETTING);
 
 	if (!heartbeat) {
 		throw createError({
