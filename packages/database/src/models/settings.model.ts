@@ -9,12 +9,14 @@ import type { Setting, SettingUpdate } from "../types";
  *
  * Returns the row, or undefined if no setting with that name exists.
  */
-export function getSetting(name: string): Setting | undefined {
-	return db
+export const getSetting = async (name: string): Promise<Setting | undefined> => {
+	const [setting] = await db
 		.select()
 		.from(settingsTable)
 		.where(eq(settingsTable.name, name))
-		.get();
+		.limit(1)
+
+	return setting
 }
 
 /**
@@ -23,14 +25,15 @@ export function getSetting(name: string): Setting | undefined {
  * At least one field must be provided; omitted fields are left unchanged.
  * Returns the updated row, or undefined if no setting with that name exists.
  */
-export function updateSetting(
+export const updateSetting = async (
 	name: string,
 	values: SettingUpdate,
-): Setting | undefined {
-	return db
+): Promise<Setting | undefined> => {
+	const [setting] = await db
 		.update(settingsTable)
 		.set(values)
 		.where(eq(settingsTable.name, name))
 		.returning()
-		.get();
+
+	return setting
 }
