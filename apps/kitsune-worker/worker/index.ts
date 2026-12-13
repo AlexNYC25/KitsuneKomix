@@ -5,7 +5,7 @@ console.log("[kitsune-worker] starting background tasks");
 // Every background task the worker is expected to run gets started here,
 // each scheduling its own work at its own interval and returning its stop
 // handle so shutdown can tear them all down cleanly.
-const stopHandles: Array<() => void> = [startHeartbeat()];
+const stopHandles: Array<() => void> = [await startHeartbeat()];
 
 let shuttingDown = false;
 
