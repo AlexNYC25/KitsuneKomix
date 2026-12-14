@@ -1,6 +1,15 @@
 {
 	// https://nuxt.com/docs/guide/concepts/typescript
 	"files": [],
+	"compilerOptions": {
+		"strict": true,
+		"module": "preserve",
+		"moduleResolution": "bundler",
+		"target": "es2022",
+		"types": ["node"],
+		"skipLibCheck": true,
+		"noEmit": true
+	},
 	"references": [
 		{
 			"path": "./.nuxt/tsconfig.app.json"
