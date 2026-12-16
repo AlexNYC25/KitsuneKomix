@@ -1,4 +1,7 @@
+import { relations } from "drizzle-orm";
 import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+
+import { comicsTable } from "../comics/comics.schema";
 
 export const jobStatuses = [
   'found', 
@@ -22,3 +25,18 @@ export const jobsTable = sqliteTable("jobs", {
   seriesId: integer(),
   libraryId: integer(),
 });
+
+export const jobRelations = relations(jobsTable, ({ one }) => ({
+  comic: one(comicsTable, {
+    fields: [jobsTable.comicId],
+    references: [comicsTable.id],
+  }),
+  series: one(jobsTable, {
+    fields: [jobsTable.seriesId],
+    references: [jobsTable.id],
+  }),
+  library: one(jobsTable, {
+    fields: [jobsTable.libraryId],
+    references: [jobsTable.id],
+  }),
+}));
