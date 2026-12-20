@@ -48,23 +48,8 @@ async function signOut() {
       :class="drawerOpen ? 'translate-x-0' : '-translate-x-full'"
       :inert="drawerOpen ? undefined : true"
     >
-      <ul class="menu w-full flex-1">
-        <li>
-          <NuxtLink to="/" exact-active-class="menu-active" @click="drawerOpen = false">Home</NuxtLink>
-        </li>
-        <li>
-          <NuxtLink to="/comics" active-class="menu-active" @click="drawerOpen = false">Comics</NuxtLink>
-        </li>
-        <li>
-          <NuxtLink to="/settings" active-class="menu-active" @click="drawerOpen = false">Settings</NuxtLink>
-        </li>
-      </ul>
-
-      <div class="border-base-300 border-t p-2">
-        <div class="truncate text-sm opacity-60">{{ user?.email }}</div>
-        <p v-if="user?.admin" class="badge badge-primary badge-sm mt-1">Admin</p>
-        <button type="button" class="btn btn-ghost btn-sm mt-2 w-full" @click="signOut">Sign out</button>
-      </div>
+      <DashboardSidebar v-model="drawerOpen" />
+      <DashboardUserBadges :email="user?.email" :admin="user?.admin" @sign-out="signOut" />
     </aside>
 
     <!-- Content -->
