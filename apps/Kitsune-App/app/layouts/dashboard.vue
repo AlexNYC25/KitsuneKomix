@@ -4,6 +4,8 @@ import { authClient } from "~/utils/auth-client";
 const { data: session } = await authClient.useSession(useFetch);
 const user = computed(() => session.value?.user);
 
+// Single behaviour at every screen size: the sidebar is always hidden until the
+// toolbar button slides it in, and the backdrop takes it back out.
 const drawerOpen = ref(false);
 
 async function signOut() {
@@ -15,12 +17,15 @@ async function signOut() {
 
 <template>
   <div class="min-h-screen">
-    <!-- Top bar -->
-    <header class="bg-base-200 sticky top-0 z-40 flex h-14 items-center gap-2 px-4 lg:pl-72">
+    <!-- Toolbar: stays above the backdrop and the sidebar, so its button can
+         both open and close the drawer at any screen size -->
+    <header class="bg-base-200 border-base-300 sticky top-0 z-50 flex h-14 items-center gap-2 border-b px-4">
       <button
         type="button"
-        class="btn btn-square btn-ghost lg:hidden"
+        class="btn btn-square btn-ghost"
         aria-label="Toggle navigation"
+        aria-controls="app-sidebar"
+        :aria-expanded="drawerOpen"
         @click="drawerOpen = !drawerOpen"
       >
         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -30,21 +35,21 @@ async function signOut() {
       <div class="font-semibold">Kitsune Komix</div>
     </header>
 
-    <!-- Mobile overlay -->
+    <!-- Backdrop: covers everything the sidebar does not, click dismisses it -->
     <div
       v-if="drawerOpen"
-      class="bg-black/30 fixed inset-0 z-40 lg:hidden"
+      class="bg-black/30 fixed inset-y-0 right-0 left-64 z-30"
       aria-hidden="true"
       @click="drawerOpen = false"
     />
 
-    <!-- Sidebar, overlaying the content -->
+    <!-- Sidebar: slides in from the left, under the toolbar -->
     <aside
-      class="bg-base-200 fixed inset-y-0 left-0 z-50 flex w-64 flex-col p-4 transition-transform duration-200 lg:translate-x-0"
+      id="app-sidebar"
+      class="bg-base-200 border-base-300 fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r p-4 pt-20 transition-transform duration-200"
       :class="drawerOpen ? 'translate-x-0' : '-translate-x-full'"
+      :inert="drawerOpen ? undefined : true"
     >
-      <div class="p-2 text-xl font-bold">Kitsune Komix</div>
-
       <ul class="menu w-full flex-1">
         <li>
           <NuxtLink to="/" exact-active-class="menu-active" @click="drawerOpen = false">Home</NuxtLink>
@@ -65,7 +70,7 @@ async function signOut() {
     </aside>
 
     <!-- Content -->
-    <main class="p-6 lg:pl-72">
+    <main class="p-6">
       <slot />
     </main>
   </div>
