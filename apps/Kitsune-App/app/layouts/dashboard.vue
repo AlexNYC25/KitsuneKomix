@@ -1,11 +1,10 @@
 <script setup lang="ts">
+import { Menu } from '@lucide/vue';
 import { authClient } from "~/utils/auth-client";
 
 const { data: session } = await authClient.useSession(useFetch);
 const user = computed(() => session.value?.user);
 
-// Single behaviour at every screen size: the sidebar is always hidden until the
-// toolbar button slides it in, and the backdrop takes it back out.
 const drawerOpen = ref(false);
 
 async function signOut() {
@@ -19,7 +18,7 @@ async function signOut() {
   <div class="min-h-screen">
     <!-- Toolbar: stays above the backdrop and the sidebar, so its button can
          both open and close the drawer at any screen size -->
-    <header class="bg-base-200 border-base-300 sticky top-0 z-50 flex h-14 items-center gap-2 border-b px-4">
+    <header id="toolbar" class="bg-base-200 border-base-300 sticky top-0 z-50 flex h-14 items-center gap-2 border-b px-4">
       <button
         type="button"
         class="btn btn-square btn-ghost"
@@ -28,15 +27,14 @@ async function signOut() {
         :aria-expanded="drawerOpen"
         @click="drawerOpen = !drawerOpen"
       >
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
+        <Menu />
       </button>
       <div class="font-semibold">Kitsune Komix</div>
     </header>
-
+ 
     <!-- Backdrop: covers everything the sidebar does not, click dismisses it -->
     <div
+      id="sidebar-backdrop"
       v-if="drawerOpen"
       class="bg-black/30 fixed inset-y-0 right-0 left-64 z-30"
       aria-hidden="true"
