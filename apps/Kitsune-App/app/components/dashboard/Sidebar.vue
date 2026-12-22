@@ -13,8 +13,5 @@ const drawerOpen = defineModel<boolean>({ default: false });
     <li>
       <NuxtLink to="/comics" active-class="menu-active" @click="drawerOpen = false">Comics</NuxtLink>
     </li>
-    <li>
-      <NuxtLink to="/settings" active-class="menu-active" @click="drawerOpen = false">Settings</NuxtLink>
-    </li>
   </ul>
 </template>

@@ -49,7 +49,7 @@ async function signOut() {
       :inert="drawerOpen ? undefined : true"
     >
       <DashboardSidebar v-model="drawerOpen" />
-      <DashboardUserBadges :email="user?.email" :admin="user?.admin" @sign-out="signOut" />
+      <DashboardUserBadges :email="user?.email" :admin="user?.admin" @sign-out="signOut" v-model="drawerOpen"/>
     </aside>
 
     <!-- Content -->
