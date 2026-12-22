@@ -1,6 +1,8 @@
 <script lang="ts" setup>
-// Display-only: the session owns these values, nothing here writes back to them,
-// so they are plain props rather than v-models.
+import { LogOut, Bot, Settings } from '@lucide/vue';
+
+const drawerOpen = defineModel<boolean>({ default: false });
+
 withDefaults(
   defineProps<{
     email?: string;
@@ -18,6 +20,30 @@ const emit = defineEmits<{
   <div class="border-base-300 border-t p-2">
     <div class="truncate text-sm opacity-60">{{ email }}</div>
     <p v-if="admin" class="badge badge-primary badge-sm mt-1">Admin</p>
-    <button type="button" class="btn btn-ghost btn-sm mt-2 w-full" @click="emit('signOut')">Sign out</button>
+
+    <div class="divider"></div>
+
+    <div class="flex flex-row w-full mr-6" :class="[ admin ? 'justify-between' : 'justify-center']">    
+      <NuxtLink v-if="admin" to="/settings" active-class="menu-active" type="button" class="btn btn-ghost btn-sm mt-2 " @click="drawerOpen = false">
+        <Bot />
+        <p class="text-sm">
+          Worker
+        </p>
+      </NuxtLink>
+      
+      <NuxtLink to="/settings" active-class="menu-active" type="button" class="btn btn-ghost btn-sm mt-2 " @click="drawerOpen = false">
+        <Settings />
+        <p class="text-sm">
+          Settings
+        </p>
+      </NuxtLink>
+    </div>
+
+    <button type="button" class="btn btn-ghost btn-sm mt-2 w-full " @click="emit('signOut')">
+      <LogOut :size="16"/>
+      <p class="text-sm">
+        Sign out
+      </p>
+    </button>
   </div>
 </template>
