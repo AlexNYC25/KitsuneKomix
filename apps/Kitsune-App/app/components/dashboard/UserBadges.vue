@@ -24,7 +24,7 @@ const emit = defineEmits<{
     <div class="divider"></div>
 
     <div class="flex flex-row w-full mr-6" :class="[ admin ? 'justify-between' : 'justify-center']">    
-      <NuxtLink v-if="admin" to="/settings" active-class="menu-active" type="button" class="btn btn-ghost btn-sm mt-2 " @click="drawerOpen = false">
+      <NuxtLink v-if="admin" to="/worker-dashboard" active-class="menu-active" type="button" class="btn btn-ghost btn-sm mt-2 " @click="drawerOpen = false">
         <Bot />
         <p class="text-sm">
           Worker
