@@ -1,0 +1,41 @@
+/* app/assets/css/themes/forest.css */
+
+[data-theme="forest"] {
+	color-scheme: light;
+
+	/* Application */
+	--background: oklch(0.98 0.015 145);
+	--foreground: oklch(0.2 0.04 150);
+
+	/* Surfaces */
+	--card: oklch(1 0 0);
+	--card-foreground: oklch(0.2 0.04 150);
+
+	--popover: oklch(1 0 0);
+	--popover-foreground: oklch(0.2 0.04 150);
+
+	/* Muted */
+	--muted: oklch(0.94 0.025 145);
+	--muted-foreground: oklch(0.48 0.04 150);
+
+	/* Primary */
+	--primary: oklch(0.5 0.14 150);
+	--primary-foreground: oklch(1 0 0);
+
+	/* Secondary */
+	--secondary: oklch(0.9 0.05 145);
+	--secondary-foreground: oklch(0.25 0.06 150);
+
+	/* Accent */
+	--accent: oklch(0.9 0.05 115);
+	--accent-foreground: oklch(0.25 0.06 130);
+
+	/* Feedback */
+	--destructive: oklch(0.58 0.23 25);
+	--destructive-foreground: oklch(1 0 0);
+
+	/* Controls */
+	--border: oklch(0.88 0.025 145);
+	--input: oklch(0.88 0.025 145);
+	--ring: oklch(0.5 0.14 150);
+}
