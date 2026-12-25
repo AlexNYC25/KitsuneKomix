@@ -121,7 +121,7 @@ function alignClass(meta?: { align?: 'left' | 'center' | 'right' }) {
     <div id="settings-library-panel-heading" class="flex items-start gap-4">
       <div>
         <h2 class="text-2xl font-bold">Libraries</h2>
-        <p class="text-base-content/70 mt-2">Account settings will live here.</p>
+        <p class="text-base-content/70 mt-2">Manage your Libraries</p>
       </div>
 
       <div class="ml-auto">
