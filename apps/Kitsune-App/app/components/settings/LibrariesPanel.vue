@@ -1,25 +1,191 @@
 <script lang="ts" setup>
+import { h, ref } from 'vue'
+import {
+  FlexRender,
+  createColumnHelper,
+  tableFeatures,
+  useTable,
+} from '@tanstack/vue-table'
 import { Plus } from "@lucide/vue";
+
+// Temp type for library data, should be moved to a file in the future
+type LibraryTable = {
+  id: number;
+  name: string;
+  path: string;
+  enabled: boolean;
+  numberOfComics: number;
+  numberOfSeries: number;
+  size: number;
+}
+
+/**
+ * `columnMeta` is a type-only feature slot in Table v9: it types `columnDef.meta`
+ * without registering a runtime feature. Alignment lives with the column it
+ * belongs to, and the template reads it back for both <th> and <td>.
+ */
+const features = tableFeatures({
+  columnMeta: {} as { align?: 'left' | 'center' | 'right' },
+})
+
+/**
+ * Locale-free byte formatter: Intl grouping separators can differ between the
+ * server render and hydration.
+ */
+function formatSize(bytes: number) {
+  const units = ['B', 'KB', 'MB', 'GB', 'TB']
+  let value = bytes
+  let index = 0
+  while (value >= 1024 && index < units.length - 1) {
+    value /= 1024
+    index += 1
+  }
+  return index === 0 ? `${value} ${units[index]}` : `${value.toFixed(1)} ${units[index]}`
+}
+
+const columnHelper = createColumnHelper<typeof features, LibraryTable>()
+
+const columns = columnHelper.columns([
+  {
+    accessorKey: 'name',
+    header: () => 'Name',
+    cell: ({ getValue }) => h('span', { class: 'text-base-content font-medium' }, getValue()),
+  },
+  {
+    accessorKey: 'path',
+    header: () => 'Path',
+    cell: ({ getValue }) => h('code', {
+      class: 'bg-base-200 text-base-content/80 rounded-field px-1.5 py-0.5 font-mono text-xs',
+    }, getValue()),
+  },
+  {
+    accessorKey: 'enabled',
+    header: () => 'Status',
+    cell: ({ getValue }) => h('span', {
+      class: [
+        'badge badge-soft badge-sm gap-1.5 font-medium',
+        getValue() ? 'badge-success' : 'badge-neutral',
+      ],
+    }, getValue() ? 'Enabled' : 'Disabled'),
+  },
+  {
+    accessorKey: 'numberOfComics',
+    header: () => 'Comics',
+    meta: { align: 'right' },
+  },
+  {
+    accessorKey: 'numberOfSeries',
+    header: () => 'Series',
+    meta: { align: 'right' },
+  },
+  {
+    accessorKey: 'size',
+    header: () => 'Size',
+    meta: { align: 'right' },
+    cell: ({ getValue }) => formatSize(getValue()),
+  }
+])
+
+const testData = ref<LibraryTable[]>([
+  {
+    id: 1,
+    name: 'New 52',
+    path: "/52",
+    enabled: true,
+    numberOfComics: 32,
+    numberOfSeries: 4,
+    size: 435356
+  }
+])
+
+const table = useTable({
+  features,
+  columns,
+  // TanStack reads the rows from `data`; the vue adapter accepts a ref there.
+  // A key named `testData` is not a table option, so TData could not be
+  // inferred from it and the annotated `columns` type no longer matched.
+  data: testData,
+})
+
+/** Right-aligned columns are the numeric ones, so they also get tabular figures. */
+function alignClass(meta?: { align?: 'left' | 'center' | 'right' }) {
+  if (meta?.align === 'right') return 'text-right tabular-nums'
+  if (meta?.align === 'center') return 'text-center'
+  return 'text-left'
+}
 
 </script>
 
 <template>
   <section class="pt-10">
-    <div class="flex">
+    <div id="settings-library-panel-heading" class="flex items-start gap-4">
       <div>
         <h2 class="text-2xl font-bold">Libraries</h2>
         <p class="text-base-content/70 mt-2">Account settings will live here.</p>
       </div>
 
       <div class="ml-auto">
-        <button class="btn btn-primary">
+        <button class="btn btn-primary btn-sm gap-1.5 shadow-sm">
           <Plus />
+          Add library
         </button>
       </div>
     </div>
 
-    <div>
+    <div id="settings-library-panel-table" class="bg-base-100 border-base-300 card mt-4 overflow-hidden border shadow-sm">
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse text-left text-sm">
+          <thead class="bg-base-200/70 text-base-content/70 border-base-300 border-b text-xs tracking-wide uppercase">
+            <tr
+              v-for="headerGroup in table.getHeaderGroups()"
+              :key="headerGroup.id"
+            >
+              <th
+                v-for="header in headerGroup.headers"
+                :key="header.id"
+                class="px-4 py-3 font-medium whitespace-nowrap"
+                :class="alignClass(header.column.columnDef.meta)"
+              >
+                <FlexRender
+                  v-if="!header.isPlaceholder"
+                  :header="header"
+                />
+              </th>
+            </tr>
+          </thead>
 
+          <tbody>
+            <tr
+              v-for="row in table.getRowModel().rows"
+              :key="row.id"
+              class="border-base-300/70 hover:bg-base-200/50 border-b transition-colors last:border-b-0"
+            >
+              <td
+                v-for="cell in row.getAllCells()"
+                :key="cell.id"
+                class="px-4 py-3 align-middle whitespace-nowrap"
+                :class="alignClass(cell.column.columnDef.meta)"
+              >
+                <FlexRender :cell="cell" />
+              </td>
+            </tr>
+
+            <tr v-if="table.getRowModel().rows.length === 0">
+              <td
+                :colspan="columns.length"
+                class="text-base-content/60 px-4 py-12 text-center text-sm"
+              >
+                No libraries yet.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="text-base-content/60 border-base-300 border-t bg-base-200/40 px-4 py-2 text-xs">
+        {{ table.getRowModel().rows.length }}
+        {{ table.getRowModel().rows.length === 1 ? 'library' : 'libraries' }}
+      </div>
     </div>
   </section>
 </template>
