@@ -4,6 +4,7 @@
 @import "./themes/dark.css";
 @import "./themes/light.css";
 @import "./themes/ocean.css";
+@import "./themes/forest.css";
 
 /* Register semantic colors with Tailwind */
 @theme inline {
@@ -31,7 +32,38 @@
 	--color-destructive: var(--destructive);
 	--color-destructive-foreground: var(--destructive-foreground);
 
+	--color-success: var(--success);
+	--color-success-foreground: var(--success-foreground);
+
 	--color-border: var(--border);
 	--color-input: var(--input);
 	--color-ring: var(--ring);
+}
+
+/* Point daisyUI's palette at the app tokens, so its components
+   (body background, btn, menu, badge, card, divider) follow the
+   active [data-theme] instead of daisyUI's own theme variables */
+[data-theme] {
+	--color-base-100: var(--background);
+	--color-base-200: var(--muted);
+	--color-base-300: var(--border);
+	--color-base-content: var(--foreground);
+
+	--color-primary: var(--primary);
+	--color-primary-content: var(--primary-foreground);
+
+	--color-secondary: var(--secondary);
+	--color-secondary-content: var(--secondary-foreground);
+
+	--color-accent: var(--accent);
+	--color-accent-content: var(--accent-foreground);
+
+	--color-neutral: var(--muted);
+	--color-neutral-content: var(--muted-foreground);
+
+	--color-success: var(--success);
+	--color-success-content: var(--success-foreground);
+
+	--color-error: var(--destructive);
+	--color-error-content: var(--destructive-foreground);
 }
