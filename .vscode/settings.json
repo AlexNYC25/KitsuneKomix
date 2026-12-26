@@ -3,5 +3,12 @@
     "kitsune",
     "Komix",
     "penciller"
-  ]
+  ],
+  "css.lint.unknownAtRules": "ignore",
+  "files.associations": {
+    "*.css": "css"
+  },
+  "[css]": {
+    "editor.defaultFormatter": "biomejs.biome"
+  }
 }
