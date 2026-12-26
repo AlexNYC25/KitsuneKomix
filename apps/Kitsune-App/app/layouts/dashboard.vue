@@ -18,7 +18,7 @@ async function signOut() {
   <div class="min-h-screen">
     <!-- Toolbar: stays above the backdrop and the sidebar, so its button can
          both open and close the drawer at any screen size -->
-    <header id="toolbar" class="bg-base-200 border-base-300 sticky top-0 z-50 flex h-14 items-center gap-2 border-b px-4">
+    <header id="toolbar" class="bg-muted border-border sticky top-0 z-50 flex h-14 items-center gap-2 border-b px-4">
       <button
         type="button"
         class="btn btn-square btn-ghost"
@@ -44,7 +44,7 @@ async function signOut() {
     <!-- Sidebar: slides in from the left, under the toolbar -->
     <aside
       id="app-sidebar"
-      class="bg-base-200 border-base-300 fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r p-4 pt-20 transition-transform duration-200"
+      class="bg-muted border-border fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r p-4 pt-20 transition-transform duration-200"
       :class="drawerOpen ? 'translate-x-0' : '-translate-x-full'"
       :inert="drawerOpen ? undefined : true"
     >

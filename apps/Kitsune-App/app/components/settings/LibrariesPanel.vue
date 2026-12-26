@@ -49,13 +49,13 @@ const columns = columnHelper.columns([
   {
     accessorKey: 'name',
     header: () => 'Name',
-    cell: ({ getValue }) => h('span', { class: 'text-base-content font-medium' }, getValue()),
+    cell: ({ getValue }) => h('span', { class: 'text-foreground font-medium' }, getValue()),
   },
   {
     accessorKey: 'path',
     header: () => 'Path',
     cell: ({ getValue }) => h('code', {
-      class: 'bg-base-200 text-base-content/80 rounded-field px-1.5 py-0.5 font-mono text-xs',
+      class: 'bg-muted text-foreground/80 rounded-field px-1.5 py-0.5 font-mono text-xs',
     }, getValue()),
   },
   {
@@ -121,7 +121,7 @@ function alignClass(meta?: { align?: 'left' | 'center' | 'right' }) {
     <div id="settings-library-panel-heading" class="flex items-start gap-4">
       <div>
         <h2 class="text-2xl font-bold">Libraries</h2>
-        <p class="text-base-content/70 mt-2">Manage your Libraries</p>
+        <p class="text-muted-foreground mt-2">Manage your Libraries</p>
       </div>
 
       <div class="ml-auto">
@@ -132,10 +132,10 @@ function alignClass(meta?: { align?: 'left' | 'center' | 'right' }) {
       </div>
     </div>
 
-    <div id="settings-library-panel-table" class="bg-base-100 border-base-300 card mt-4 overflow-hidden border shadow-sm">
+    <div id="settings-library-panel-table" class="bg-card text-card-foreground border-border card mt-4 overflow-hidden border shadow-sm">
       <div class="overflow-x-auto">
         <table class="w-full border-collapse text-left text-sm">
-          <thead class="bg-base-200/70 text-base-content/70 border-base-300 border-b text-xs tracking-wide uppercase">
+          <thead class="bg-muted/70 text-muted-foreground border-border border-b text-xs tracking-wide uppercase">
             <tr
               v-for="headerGroup in table.getHeaderGroups()"
               :key="headerGroup.id"
@@ -158,7 +158,7 @@ function alignClass(meta?: { align?: 'left' | 'center' | 'right' }) {
             <tr
               v-for="row in table.getRowModel().rows"
               :key="row.id"
-              class="border-base-300/70 hover:bg-base-200/50 border-b transition-colors last:border-b-0"
+              class="border-border/70 hover:bg-muted/50 border-b transition-colors last:border-b-0"
             >
               <td
                 v-for="cell in row.getAllCells()"
@@ -173,7 +173,7 @@ function alignClass(meta?: { align?: 'left' | 'center' | 'right' }) {
             <tr v-if="table.getRowModel().rows.length === 0">
               <td
                 :colspan="columns.length"
-                class="text-base-content/60 px-4 py-12 text-center text-sm"
+                class="text-muted-foreground px-4 py-12 text-center text-sm"
               >
                 No libraries yet.
               </td>
@@ -182,7 +182,7 @@ function alignClass(meta?: { align?: 'left' | 'center' | 'right' }) {
         </table>
       </div>
 
-      <div class="text-base-content/60 border-base-300 border-t bg-base-200/40 px-4 py-2 text-xs">
+      <div class="text-muted-foreground border-border border-t bg-muted/40 px-4 py-2 text-xs">
         {{ table.getRowModel().rows.length }}
         {{ table.getRowModel().rows.length === 1 ? 'library' : 'libraries' }}
       </div>

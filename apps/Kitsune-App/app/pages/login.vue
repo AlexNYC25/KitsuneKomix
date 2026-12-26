@@ -64,14 +64,14 @@ async function submit() {
 
 <template>
   <main class="flex justify-center items-center min-h-screen">
-    <div class="card w-96 bg-base-100 shadow-sm border-solid border-2 border-blue-500">
+    <div class="card w-96 bg-card text-card-foreground shadow-sm border-solid border-2 border-primary">
       <div class="card-body">
         <div class="flex flex-col gap-2">
             <h1 class="text-2xl font-bold mb-2 justify-center">
               {{ mode === "register" ? "Create your account" : "Sign in" }}
             </h1>
 
-            <p class="text-sm text-gray-400 mb-2">
+            <p class="text-sm text-muted-foreground mb-2">
               {{
                 mode === "register"
                   ? "You are the first user — this account will become the admin."
@@ -80,7 +80,7 @@ async function submit() {
             </p>
 
             <div v-if="justRegistered" class="flex items-center justify-center">
-              <p class="text-sm text-green-500 mb-2">
+              <p class="text-sm text-success mb-2">
                 Account created. Please sign in to continue.
               </p>
             </div>
@@ -88,7 +88,7 @@ async function submit() {
 
             <form class="form flex-col" @submit.prevent="submit">
               <div v-if="mode === 'register'" class="mb-4">
-                <label v-if="mode === 'register'" for="name" class="block text-white-700 text-sm font-bold mb-2">
+                <label v-if="mode === 'register'" for="name" class="block text-foreground text-sm font-bold mb-2">
                   Name
                 </label>
                 <input
@@ -99,12 +99,12 @@ async function submit() {
                   autocomplete="name"
                   required
                   placeholder="Your name"
-                  class="shadow appearance-none border rounded w-full py-2 px-3 text-white-700 leading-tight focus:outline-none focus:shadow-outline"
+                  class="shadow appearance-none border border-input rounded w-full py-2 px-3 text-foreground placeholder:text-muted-foreground leading-tight focus:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40"
                 />
               </div>
               
               <div class="mb-4">
-                <label for="email" class="block text-white-700 text-sm font-bold mb-2">
+                <label for="email" class="block text-foreground text-sm font-bold mb-2">
                   Email
                 </label>
                 <input
@@ -114,12 +114,12 @@ async function submit() {
                   autocomplete="email"
                   required
                   placeholder="you@example.com"
-                  class="shadow appearance-none border rounded w-full py-2 px-3 text-white-700 leading-tight focus:outline-none focus:shadow-outline"
+                  class="shadow appearance-none border border-input rounded w-full py-2 px-3 text-foreground placeholder:text-muted-foreground leading-tight focus:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40"
                 />
               </div>              
 
               <div class="mb-4">
-                <label for="password" class="block text-white-700 text-sm font-bold mb-2">
+                <label for="password" class="block text-foreground text-sm font-bold mb-2">
                   Password
                 </label>
                 <input
@@ -130,12 +130,12 @@ async function submit() {
                   required
                   :minlength="8"
                   placeholder="••••••••"
-                  class="shadow appearance-none border rounded w-full py-2 px-3 text-white-700 leading-tight focus:outline-none focus:shadow-outline"
+                  class="shadow appearance-none border border-input rounded w-full py-2 px-3 text-foreground placeholder:text-muted-foreground leading-tight focus:outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40"
                 />
               </div>              
 
               <div v-if="errorMessage" class="flex items-center justify-center">
-                <p class="text-red-500 text-xs italic" role="alert">{{ errorMessage }}</p>
+                <p class="text-destructive text-xs italic" role="alert">{{ errorMessage }}</p>
               </div>
               
 

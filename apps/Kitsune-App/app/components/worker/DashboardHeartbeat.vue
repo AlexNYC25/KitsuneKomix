@@ -65,7 +65,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-	<div class="card bg-base-100 shadow-sm border-solid border-2 border-blue-500">
+	<div class="card bg-card text-card-foreground shadow-sm border-solid border-2 border-border">
 		<div class="card-body">
 			<h2 class="card-title">Worker Heartbeat</h2>
 			<p
@@ -77,7 +77,7 @@ onBeforeUnmount(() => {
 			<p v-else-if="displayStatus === 'online'" class="text-3xl font-bold text-success">
 				online
 			</p>
-			<p v-else class="text-3xl font-bold text-error">offline</p>
+			<p v-else class="text-3xl font-bold text-destructive">offline</p>
 		</div>
 	</div>
 </template>

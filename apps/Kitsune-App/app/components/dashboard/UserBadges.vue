@@ -17,7 +17,7 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <div class="border-base-300 border-t p-2">
+  <div class="border-border border-t p-2">
     <div class="truncate text-sm opacity-60">{{ email }}</div>
     <p v-if="admin" class="badge badge-primary badge-sm mt-1">Admin</p>
 
