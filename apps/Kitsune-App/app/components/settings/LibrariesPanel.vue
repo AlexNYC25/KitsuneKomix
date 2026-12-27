@@ -125,7 +125,7 @@ function alignClass(meta?: { align?: 'left' | 'center' | 'right' }) {
       </div>
 
       <div class="ml-auto">
-        <button class="btn btn-primary btn-sm gap-1.5 shadow-sm">
+        <button class="btn btn-primary btn-sm gap-1.5 shadow-sm" type="button">
           <Plus />
           Add library
         </button>
