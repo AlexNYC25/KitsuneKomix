@@ -1,6 +1,5 @@
 import { auth } from "@@/utils/auth";
-import { getSetting, WORKER_HEARTBEAT_SETTING } from "kitsune-database";
-import type { Setting } from "kitsune-database";
+import { getSetting, type Setting ,WORKER_HEARTBEAT_SETTING } from "kitsune-database";
 
 /**
  * Admin-only endpoint: returns the worker_heartbeat settings row
