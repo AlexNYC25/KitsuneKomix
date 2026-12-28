@@ -98,6 +98,43 @@ const testData = ref<LibraryTable[]>([
   }
 ])
 
+// --- Floating add-library form -------------------------------------------------
+// There is no /api/libraries route yet, so a submitted entry is appended to the
+// local rows below. When persistence lands, POST { name, path } here and
+// refetch the table instead of mutating testData directly.
+const addDialog = ref<HTMLDialogElement | null>(null)
+const libraryName = ref('')
+const libraryPath = ref('')
+
+function openAddDialog() {
+  addDialog.value?.showModal()
+}
+
+function closeAddDialog() {
+  addDialog.value?.close()
+}
+
+// The dialog's close event fires on Esc, backdrop and submit alike,
+// so the reset lives here and runs no matter how the form was dismissed.
+function resetAddForm() {
+  libraryName.value = ''
+  libraryPath.value = ''
+}
+
+function submitAddLibrary() {
+  const nextId = testData.value.reduce((max, library) => Math.max(max, library.id), 0) + 1
+  testData.value.push({
+    id: nextId,
+    name: libraryName.value.trim(),
+    path: libraryPath.value.trim(),
+    enabled: true,
+    numberOfComics: 0,
+    numberOfSeries: 0,
+    size: 0,
+  })
+  closeAddDialog()
+}
+
 const table = useTable({
   features,
   columns,
@@ -125,7 +162,7 @@ function alignClass(meta?: { align?: 'left' | 'center' | 'right' }) {
       </div>
 
       <div class="ml-auto">
-        <button class="btn btn-primary btn-sm gap-1.5 shadow-sm" type="button">
+        <button class="btn btn-primary btn-sm gap-1.5 shadow-sm" type="button" aria-haspopup="dialog" @click="openAddDialog">
           <Plus />
           Add library
         </button>
@@ -187,5 +224,48 @@ function alignClass(meta?: { align?: 'left' | 'center' | 'right' }) {
         {{ table.getRowModel().rows.length === 1 ? 'library' : 'libraries' }}
       </div>
     </div>
+
+    <!-- Floating add-library form: native dialog for focus trap, Esc and backdrop dismissal -->
+    <dialog ref="addDialog" class="modal" @close="resetAddForm">
+      <div class="modal-box bg-card text-card-foreground border border-border shadow-lg">
+        <h3 class="text-lg font-bold">Add library</h3>
+
+        <form class="mt-4 flex flex-col gap-4" @submit.prevent="submitAddLibrary">
+          <label class="flex flex-col gap-1.5">
+            <span class="text-sm font-medium">Name</span>
+            <input
+              v-model="libraryName"
+              type="text"
+              name="name"
+              required
+              autocomplete="off"
+              placeholder="New 52"
+              class="input w-full"
+            />
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="text-sm font-medium">File path</span>
+            <input
+              v-model="libraryPath"
+              type="text"
+              name="path"
+              required
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="/mnt/comics"
+              class="input w-full font-mono text-sm"
+            />
+          </label>
+
+          <div class="modal-action">
+            <button type="button" class="btn btn-ghost" @click="closeAddDialog">Cancel</button>
+            <button type="submit" class="btn btn-primary">Add library</button>
+          </div>
+        </form>
+      </div>
+
+      <button type="button" class="modal-backdrop" aria-label="Close" @click="closeAddDialog">Close</button>
+    </dialog>
   </section>
 </template>
