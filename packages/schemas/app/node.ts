@@ -1,8 +1,8 @@
-import { z } from "zod";
+import type { z } from "zod";
 
-import { standardEnvSchema } from "../env/standard";
-import { serverEnvSchema } from "../env/server";
 import { dbSchema } from "../database/db";
+import { serverEnvSchema } from "../env/server";
+import { standardEnvSchema } from "../env/standard";
 
 export const nodeEnvSchema = serverEnvSchema.extend({
   ...dbSchema.shape,
