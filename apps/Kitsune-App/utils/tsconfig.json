@@ -1,0 +1,7 @@
+{
+	// Nuxt's generated .nuxt projects only cover app/, shared/, and server/.
+	// utils/ is a custom folder, so this config claims it for the editor and
+	// tsc; it inherits compilerOptions (incl. "types": ["node"]) from the app root.
+	"extends": "../tsconfig.json",
+	"include": ["./**/*.ts"]
+}
