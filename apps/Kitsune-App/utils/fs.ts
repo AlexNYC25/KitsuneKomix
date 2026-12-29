@@ -1,4 +1,5 @@
-import { type Dirent, readdir } from 'node:fs/promises';
+import type{ Dirent } from 'node:fs';
+import { readdir } from 'node:fs/promises';
 
 export const listDirectories = async (path: string): Promise<string[]> => {
   const entries: Dirent[] = await readdir(path, {
