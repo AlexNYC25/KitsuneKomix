@@ -1,12 +1,12 @@
 <script lang="ts" setup>
-import { h, ref } from 'vue'
+import { ArrowUp, Check, Folder, Plus } from "@lucide/vue";
 import {
-  FlexRender,
   createColumnHelper,
+  FlexRender,
   tableFeatures,
   useTable,
 } from '@tanstack/vue-table'
-import { Plus } from "@lucide/vue";
+import { h, ref } from 'vue'
 
 // Temp type for library data, should be moved to a file in the future
 type LibraryTable = {
@@ -18,6 +18,24 @@ type LibraryTable = {
   numberOfSeries: number;
   size: number;
 }
+
+type DirectoryListing = {
+  path: string;
+  parent: string;
+  root: string;
+  directories: string[];
+};
+
+// Folder browser: `undefined` asks the route for the COMICS_DIRECTORY root.
+// useFetch tracks this ref inside `query` and refetches on every navigation.
+const browsePath = ref<string | undefined>(undefined);
+
+const { data: listing, status: listingStatus, error: listingError } =
+  await useFetch<DirectoryListing>("/api/library/checkPath", {
+    query: computed(() => (browsePath.value ? { path: browsePath.value } : {})),
+    server: false,
+    lazy: true,
+  });
 
 /**
  * `columnMeta` is a type-only feature slot in Table v9: it types `columnDef.meta`
@@ -106,7 +124,43 @@ const addDialog = ref<HTMLDialogElement | null>(null)
 const libraryName = ref('')
 const libraryPath = ref('')
 
+function joinPath(base: string, directory: string) {
+  return `${base.replace(/\/+$/, '')}/${directory}`
+}
+
+/** Navigate into a subfolder of the currently listed directory. */
+function browseInto(directory: string) {
+  if (listing.value) browsePath.value = joinPath(listing.value.path, directory)
+}
+
+// The server confines listings to COMICS_DIRECTORY and echoes that root;
+// at (or above) it there is nowhere further up to browse.
+const canGoUp = computed(
+  () => !!listing.value && listing.value.path !== listing.value.root,
+)
+
+function browseUp() {
+  if (listing.value && canGoUp.value) browsePath.value = listing.value.parent
+}
+
+/** The picker selects the folder currently being listed. */
+function selectCurrentFolder() {
+  if (listing.value) libraryPath.value = listing.value.path
+}
+
+const browserError = computed(() => {
+  if (!listingError.value) return null
+  const body = (listingError.value as unknown as { data?: { message?: string } }).data
+  return body?.message ?? 'Could not list this directory.'
+})
+
+const canSubmitLibrary = computed(
+  () => !!libraryName.value.trim() && !!libraryPath.value.trim(),
+)
+
 function openAddDialog() {
+  // Every open starts at the configured comics root.
+  browsePath.value = undefined
   addDialog.value?.showModal()
 }
 
@@ -244,23 +298,68 @@ function alignClass(meta?: { align?: 'left' | 'center' | 'right' }) {
             />
           </label>
 
-          <label class="flex flex-col gap-1.5">
+          <div class="flex flex-col gap-1.5">
             <span class="text-sm font-medium">File path</span>
-            <input
-              v-model="libraryPath"
-              type="text"
-              name="path"
-              required
-              autocomplete="off"
-              spellcheck="false"
-              placeholder="/mnt/comics"
-              class="input w-full font-mono text-sm"
-            />
-          </label>
+
+            <!-- Selected folder (replaces the old free-text input) -->
+            <div class="bg-muted text-foreground/80 rounded-field min-h-9 break-all px-3 py-2 font-mono text-xs">
+              {{ libraryPath || 'No folder selected yet' }}
+            </div>
+
+            <!-- Live listing from /api/library/checkPath -->
+            <div class="bg-card border-border rounded-box overflow-hidden border">
+              <div class="bg-muted/60 border-border flex items-center gap-1 border-b px-2 py-1.5">
+                <button
+                  type="button"
+                  class="btn btn-ghost btn-xs"
+                  aria-label="Go up one level"
+                  :disabled="!canGoUp"
+                  @click="browseUp"
+                >
+                  <ArrowUp :size="14" />
+                </button>
+                <span class="text-muted-foreground truncate font-mono text-xs" :title="listing?.path">
+                  {{ listing?.path ?? '…' }}
+                </span>
+              </div>
+
+              <ul class="max-h-56 overflow-y-auto">
+                <li v-if="listingStatus === 'pending'" class="text-muted-foreground animate-pulse px-3 py-2 text-sm">
+                  Listing folders…
+                </li>
+                <li v-else-if="browserError" class="text-destructive px-3 py-2 text-sm" role="alert">
+                  {{ browserError }}
+                </li>
+                <li v-else-if="!listing?.directories.length" class="text-muted-foreground px-3 py-2 text-sm">
+                  No folders inside.
+                </li>
+                <li v-for="directory in listing?.directories" :key="directory">
+                  <button
+                    type="button"
+                    class="hover:bg-muted/70 flex w-full items-center gap-2 px-3 py-1.5 text-left text-sm transition-colors"
+                    @click="browseInto(directory)"
+                  >
+                    <Folder :size="14" class="text-primary shrink-0" />
+                    <span class="truncate">{{ directory }}</span>
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+            <button
+              type="button"
+              class="btn btn-primary btn-soft btn-sm"
+              :disabled="!listing || listingStatus !== 'success'"
+              @click="selectCurrentFolder"
+            >
+              <Check v-if="libraryPath && libraryPath === listing?.path" :size="14" />
+              Select this folder
+            </button>
+          </div>
 
           <div class="modal-action">
             <button type="button" class="btn btn-ghost" @click="closeAddDialog">Cancel</button>
-            <button type="submit" class="btn btn-primary">Add library</button>
+            <button type="submit" class="btn btn-primary" :disabled="!canSubmitLibrary">Add library</button>
           </div>
         </form>
       </div>
